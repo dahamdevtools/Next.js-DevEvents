@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import posthog from "posthog-js";
 
 interface Props {
   title: string;
@@ -21,7 +24,18 @@ export default function EventCard({
   time,
 }: Props) {
   return (
-    <Link href={`/${slug}`} className="w-full h-fit flex flex-col gap-5">
+    <Link
+      href={`/${slug}`}
+      className="w-full h-fit flex flex-col gap-5"
+      onClick={() =>
+        posthog.capture("event_card_clicked", {
+          event_title: title,
+          event_slug: slug,
+          event_location: location,
+          event_date: date,
+        })
+      }
+    >
       <div className="w-full aspect-4/3 flex items-center justify-center rounded-2xl relative overflow-hidden">
         <Image
           src={image}

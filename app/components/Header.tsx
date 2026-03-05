@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import posthog from "posthog-js";
 
 export default function Header() {
   return (
@@ -19,6 +22,7 @@ export default function Header() {
           <Link
             href={"/"}
             className="w-fit h-12 flex items-center justify-center px-6 rounded-full bg-neutral-800/70 backdrop-blur-2xl"
+            onClick={() => posthog.capture("create_event_clicked")}
           >
             Create Event
           </Link>
